@@ -443,3 +443,13 @@ form.sp-mini-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; ma
 /* ═══════ PRICING DISCLAIMER BOX ═══════ */
 .price-disclaimer { background: rgba(245,168,0,0.04); border: 1px solid rgba(245,168,0,0.15); border-left: 3px solid var(--gold); padding: 16px 20px; margin-top: 20px; font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
 .price-disclaimer strong { color: rgba(255,255,255,0.75); }
+
+/* Keep before-and-after project collages fully visible. */
+.sp-project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; margin-top: 32px; }
+.sp-project-card { min-width: 0; max-width: 400px; margin: 0; background: var(--black-card); border: 1px solid rgba(245,168,0,.2); }
+.sp-project-image { display: block; }
+.sp-project-image:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.sp-project-image img { display: block; width: 100%; height: auto; aspect-ratio: 1122 / 1402; object-fit: contain; }
+.sp-project-card figcaption { padding: 15px 16px; }
+.sp-project-card h3 { margin: 0 0 5px; color: var(--gold); font-size: 1.2rem; line-height: 1.2; }
+.sp-project-card p { margin: 0; color: #ddd; font-size: .94rem; line-height: 1.5; }
