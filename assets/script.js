@@ -154,6 +154,71 @@ if (grid) {
   });
 }
 
+
+// Portfolio collages: keep visitors on the service page.
+(() => {
+  const grids = document.querySelectorAll('.sp-project-grid');
+  if (!grids.length || typeof HTMLDialogElement === 'undefined' ||
+      typeof HTMLDialogElement.prototype.showModal !== 'function') return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .portfolio-viewer { position:fixed; inset:0; margin:auto; width:max-content; height:max-content;
+      box-sizing:border-box; max-width:calc(100vw - 24px); max-height:calc(100vh - 24px);
+      max-height:calc(100dvh - 24px); padding:8px; overflow:auto; border:1px solid #555;
+      border-radius:12px; background:#111; color:#fff; }
+    .portfolio-viewer::backdrop { background:rgba(0,0,0,.91); }
+    .portfolio-viewer-bar { position:sticky; top:0; display:flex; justify-content:flex-end; padding-bottom:6px; background:#111; }
+    .portfolio-viewer-close { min-width:84px; min-height:44px; padding:8px 14px;
+      border:1px solid #777; border-radius:8px; background:#292929; color:#fff; font:700 16px/1.2 system-ui; cursor:pointer; }
+    .portfolio-viewer-close:focus-visible { outline:2px solid #ffc107; outline-offset:2px; }
+    .portfolio-viewer img { display:block; width:auto; height:auto; margin:0 auto;
+      max-width:calc(100vw - 44px); max-height:calc(100vh - 96px);
+      max-height:calc(100dvh - 96px); object-fit:contain; }
+    .sp-project-image:focus-visible { outline:2px solid #ffc107; outline-offset:3px; }
+  `;
+  document.head.append(style);
+
+  const viewer = document.createElement('dialog');
+  viewer.className = 'portfolio-viewer';
+  viewer.setAttribute('aria-label', 'Project photo');
+  viewer.innerHTML = '<div class="portfolio-viewer-bar"><button class="portfolio-viewer-close" type="button" autofocus>× Close</button></div><img alt="">';
+  document.body.append(viewer);
+  const close = viewer.querySelector('button');
+  const photo = viewer.querySelector('img');
+  let opener = null;
+  let previousOverflow = '';
+
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', event => {
+    if (event.target !== viewer) return;
+    const bounds = viewer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    photo.removeAttribute('src');
+    document.body.style.overflow = previousOverflow;
+    if (opener) opener.focus({preventScroll:true});
+    opener = null;
+  });
+
+  grids.forEach(grid => {
+    grid.addEventListener('click', event => {
+      const link = event.target.closest('a.sp-project-image');
+      if (!link || !grid.contains(link) || viewer.open || event.defaultPrevented ||
+          event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      photo.alt = link.querySelector('img')?.alt || 'Enlarged project photo';
+      photo.src = link.href;
+      viewer.showModal();
+      event.preventDefault();
+      opener = link;
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+})();
+
 // Service page gallery grid click
 const gallery = document.querySelector('.sp-gallery-grid');
 if (gallery) {
