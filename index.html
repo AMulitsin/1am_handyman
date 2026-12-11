@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=nav-20261211">
+  <link rel="stylesheet" href="/assets/style.css?v=clean-nav-1">
   <!-- FAVICON -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -79,7 +79,7 @@
 <body>
 
 <!-- NAV -->
-<nav class="site-nav">
+<nav class="site-nav clean-nav" aria-label="Main navigation">
   <a href="/" class="nav-logo">
     <img src="https://res.cloudinary.com/dpoxihyvz/image/upload/q_auto/f_auto/v1776304105/2024-02-09_21-59-07-removebg-preview_lyngqy.png" alt="1AM Handyman Logo" onerror="this.style.display='none'">
     <div class="nav-logo-text">
@@ -88,19 +88,19 @@
     </div>
   </a>
   <ul class="nav-links" id="site-nav-links">
-    <li><a href="/#services">Services</a></li>
+    <li class="nav-services"><details><summary>Services</summary><div class="nav-service-list"><a href="/#services">All Services</a><a href="/minor-plumbing/">Minor Plumbing</a><a href="/minor-electrical/">Minor Electrical</a><a href="/tv-mounting/">TV Mounting</a><a href="/drywall-repair/">Drywall Repair</a><a href="/furniture-assembly/">Furniture Assembly</a><a href="/painting/">Painting</a><a href="/carpentry/">Carpentry</a><a href="/appliance-installation/">Appliance Installation</a><a href="/fence-repair/">Fence &amp; Gate Repair</a><a href="/handyman/">General Handyman</a></div></details></li>
     <li><a href="/pricing/">Pricing</a></li>
+    <li><a href="/#services">Our Work</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#reviews">Reviews</a></li>
-    <li><a href="/#faq">FAQ</a></li>
-    <li><a href="/#estimate">Free Estimate</a></li>
     <li><a href="/#contact">Contact</a></li>
+    <li class="nav-mobile-only"><a href="/#faq">FAQ</a></li>
   </ul>
-  <a href="/#follow-me" class="nav-follow">FOLLOW ME</a>
-  <a href="sms:3234543637" class="nav-cta nav-text">💬 Text Us</a>
-  <a href="/#estimate" class="nav-cta nav-estimate">Free Estimate</a>
-  <button type="button" class="nav-menu-toggle" aria-controls="site-nav-links" aria-expanded="false">Menu ☰</button>
+  <a href="/#follow-me" class="nav-follow">Follow Me</a>
+  <a href="/#estimate" class="nav-cta nav-estimate">Get a Quote</a>
+  <button type="button" class="nav-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open navigation menu">☰</button>
 </nav>
+<div class="mobile-contact-bar" aria-label="Quick contact"><a href="tel:3234543637">Call Now</a><a href="sms:3234543637">Text Us</a><a href="/#estimate">Get a Quote</a></div>
 
 <!-- HERO -->
 <section id="hero">
@@ -637,6 +637,6 @@
   <div class="lb-counter" id="lbCounter"></div>
 </div>
 
-<script src="/assets/script.js?v=nav-20261211"></script>
+<script src="/assets/script.js?v=clean-nav-1"></script>
 </body>
 </html>
