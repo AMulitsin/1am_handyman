@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css?v=nav-20261211">
   <link rel="icon" href="/favicon.ico">
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied'});</script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJET1K0E18"></script>
@@ -61,20 +61,24 @@
 </head>
 <body>
 
-<nav>
+<nav class="site-nav">
   <a href="/" class="nav-logo">
     <img src="https://res.cloudinary.com/dpoxihyvz/image/upload/q_auto/f_auto/v1776304105/2024-02-09_21-59-07-removebg-preview_lyngqy.png" alt="1AM Handyman" onerror="this.style.display='none'">
     <div class="nav-logo-text">I AM HANDYMAN<span>Serving Greater LA & Ventura County</span></div>
   </a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="site-nav-links">
     <li><a href="/#services">Services</a></li>
-    <li><a href="/pricing/" style="color:var(--gold)">Pricing</a></li>
+    <li><a href="/pricing/" aria-current="page">Pricing</a></li>
+    <li><a href="/#about">About</a></li>
     <li><a href="/#reviews">Reviews</a></li>
     <li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#estimate">Free Estimate</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul>
-  <a href="sms:3234543637" class="nav-cta" style="background:var(--gold);color:#000!important;margin-right:6px;">💬 Text Us</a>
-  <a href="/#estimate" class="nav-cta">Free Estimate</a>
+  <a href="/#follow-me" class="nav-follow">FOLLOW ME</a>
+  <a href="sms:3234543637" class="nav-cta nav-text">💬 Text Us</a>
+  <a href="/#estimate" class="nav-cta nav-estimate">Free Estimate</a>
+  <button type="button" class="nav-menu-toggle" aria-controls="site-nav-links" aria-expanded="false">Menu ☰</button>
 </nav>
 
 <!-- HERO -->
@@ -370,6 +374,6 @@
   </div>
 </div>
 
-<script src="/assets/script.js"></script>
+<script src="/assets/script.js?v=nav-20261211"></script>
 </body>
 </html>

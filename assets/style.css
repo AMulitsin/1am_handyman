@@ -456,3 +456,29 @@ form.sp-mini-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; ma
 .sp-project-card figcaption { padding: 12px; }
 .sp-project-card h3 { margin: 0 0 5px; color: var(--gold); font-size: 1.2rem; line-height: 1.2; }
 .sp-project-card p { margin: 0; color: #ddd; font-size: .94rem; line-height: 1.5; }
+
+/* Shared responsive navigation */
+.site-nav { gap:12px; padding:0 2vw; }
+.site-nav .nav-logo { flex-shrink:0; }
+.site-nav .nav-links { gap:clamp(10px,1.1vw,20px); align-items:center; }
+.site-nav .nav-links a { white-space:nowrap; }
+.site-nav .nav-links a[aria-current="page"] { color:var(--gold); }
+.site-nav .nav-cta { white-space:nowrap; padding:9px 12px; }
+.site-nav .nav-follow,.nav-menu-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:8px 12px; border:1px solid var(--gold); border-radius:6px; background:var(--gold); color:#111; font:900 .95rem 'Barlow Condensed',sans-serif; text-decoration:none; white-space:nowrap; cursor:pointer; }
+.site-nav .nav-follow:hover { background:#111; color:var(--gold); }
+.site-nav .nav-menu-toggle { display:none; background:#111; color:var(--gold); }
+@media(max-width:1350px) {
+ .site-nav .nav-menu-toggle { display:inline-flex; }
+ .site-nav .nav-links { display:none; position:absolute; top:64px; left:0; right:0; padding:12px 5vw; background:#111; border-bottom:1px solid var(--gold); max-height:calc(100dvh - 64px); overflow:auto; }
+ .site-nav .nav-links.is-open { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:4px 16px; }
+ .site-nav .nav-links a { display:flex; align-items:center; min-height:44px; }
+}
+@media(max-width:680px) {
+ .site-nav { gap:6px; padding:0 10px; }
+ .site-nav .nav-logo { flex:1; min-width:0; gap:5px; }
+ .site-nav .nav-logo img { height:34px; }
+ .site-nav .nav-logo-text { font-size:1.05rem; }
+ .site-nav .nav-logo-text span { display:none; }
+ .site-nav .nav-text,.site-nav .nav-estimate { display:none; }
+ .site-nav .nav-follow,.site-nav .nav-menu-toggle { padding:6px 9px; font-size:.85rem; }
+}
