@@ -58,6 +58,23 @@
     "sameAs":["https://www.instagram.com/1_am_handyman/","https://www.yelp.com/biz/i-am-handyman-simi-valley"]
   }
   </script>
+  <style>
+    .follow-me-top { display:inline-flex; align-items:center; justify-content:center; gap:.4em; min-height:44px; padding:10px 24px; border:2px solid var(--gold,#FFC107); border-radius:6px; background:var(--gold,#FFC107); color:#111; font:900 1rem 'Barlow Condensed',sans-serif; letter-spacing:.08em; text-decoration:none; }
+    .follow-me-top:hover { background:#111; color:var(--gold,#FFC107); }
+    #follow-me { scroll-margin-top:100px; text-align:center; padding:clamp(36px,7vw,54px) max(16px,5vw); background:#111; color:#fff; }
+    #follow-me h2 { color:var(--gold,#FFC107); font:900 clamp(1.65rem,4vw,2rem) 'Barlow Condensed',sans-serif; }
+    #follow-me p { max-width:700px; margin:18px auto; font-size:1.125rem; }
+    #follow-me .follow-me-links { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:26px auto 0; }
+    #follow-me .follow-me-links a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px clamp(16px,4vw,30px); border:1px solid transparent; border-radius:8px; color:#fff; text-decoration:none; font-weight:700; }
+    #follow-me .follow-me-links a:hover { text-decoration:underline; }
+    #follow-me .follow-me-youtube { background:#c50000; }
+    #follow-me .follow-me-facebook { background:#1459ae; }
+    #follow-me .follow-me-instagram { background:linear-gradient(45deg,#a74016,#ab1c61,#65258e); }
+    #follow-me .follow-me-links .follow-me-tiktok { background:#000; border-color:#fff; }
+    #follow-me .follow-me-tagline { margin-bottom:0; color:var(--gold,#FFC107); font-weight:700; }
+    .follow-me-top:focus-visible, #follow-me a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+  </style>
 </head>
 <body>
 
@@ -112,6 +129,7 @@
       <a href="sms:3234543637" class="btn-primary">💬 Text Us Now →</a>
       <a href="tel:3234543637" class="btn-outline">📞 323-454-3637</a>
       <a href="#estimate" class="btn-outline" style="font-size:0.85rem;padding:10px 28px;">Free Estimate</a>
+      <a href="#follow-me" class="follow-me-top">FOLLOW ME <span aria-hidden="true">↓</span></a>
     </div>
     <div class="hero-phone">
       <a href="tel:3234543637">323-454-3637</a>
@@ -547,6 +565,19 @@
 <div class="legal-disclaimer">
   <p>1AM Handyman is not a licensed contractor. We provide small handyman repairs and home maintenance services within California handyman exemption limits. Work requiring a California Contractor's License is referred to licensed professionals. All prices are starting estimates — final pricing provided after a free on-site evaluation.</p>
 </div>
+
+<!-- FOLLOW ME -->
+<section id="follow-me" aria-labelledby="follow-me-title">
+  <h2 id="follow-me-title">FOLLOW ME ON SOCIAL MEDIA</h2>
+  <p>Follow my daily projects, watch real before-and-after transformations, discover useful home maintenance tips, and experience a day in the life of Handyman Alex.</p>
+  <div class="follow-me-links">
+    <a class="follow-me-youtube" href="https://www.youtube.com/@1AMHandyman" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a class="follow-me-facebook" href="https://www.facebook.com/1amhandyman" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a class="follow-me-instagram" href="https://www.instagram.com/1_am_handyman/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a class="follow-me-tiktok" href="https://www.tiktok.com/@1am.handyman" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </div>
+  <p class="follow-me-tagline">REAL PROJECTS. REAL RESULTS. FOLLOW MY JOURNEY.</p>
+</section>
 
 <!-- FOOTER -->
 <footer>
