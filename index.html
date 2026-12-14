@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=clean-nav-1">
+  <link rel="stylesheet" href="/assets/style.css?v=site-refresh-2">
   <!-- FAVICON -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -19,7 +19,7 @@
   <script>
     window.dataLayer=window.dataLayer||[];
     function gtag(){dataLayer.push(arguments);}
-    gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied'});
+    var savedCookieConsent=null;try{savedCookieConsent=localStorage.getItem('cookieConsent');}catch(e){}gtag('consent','default',{analytics_storage:savedCookieConsent==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XJET1K0E18"></script>
   <script>gtag('js',new Date());gtag('config','G-XJET1K0E18',{anonymize_ip:true});</script>
@@ -54,8 +54,7 @@
     "areaServed":["Simi Valley","Thousand Oaks","Moorpark","Chatsworth","Woodland Hills","West Hills","Canoga Park","Calabasas","North Hollywood","Burbank","Northridge","Agoura Hills","Santa Clarita","San Fernando Valley"],
     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"07:00","closes":"19:00"}],
     "priceRange":"$$",
-    "aggregateRating":{"@type":"AggregateRating","ratingValue":"5","bestRating":"5","ratingCount":"20"},
-    "sameAs":["https://www.instagram.com/1_am_handyman/","https://www.yelp.com/biz/i-am-handyman-simi-valley"]
+    "sameAs":["https://www.instagram.com/1_am_handyman/","https://www.youtube.com/@1AMHandyman","https://www.facebook.com/1amhandyman","https://www.tiktok.com/@1am.handyman"]
   }
   </script>
   <style>
@@ -76,7 +75,7 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
   </style>
 </head>
-<body>
+<body class="home-refresh">
 
 <!-- NAV -->
 <nav class="site-nav clean-nav" aria-label="Main navigation">
@@ -90,7 +89,7 @@
   <ul class="nav-links" id="site-nav-links">
     <li class="nav-services"><details><summary>Services</summary><div class="nav-service-list"><a href="/#services">All Services</a><a href="/minor-plumbing/">Minor Plumbing</a><a href="/minor-electrical/">Minor Electrical</a><a href="/tv-mounting/">TV Mounting</a><a href="/drywall-repair/">Drywall Repair</a><a href="/furniture-assembly/">Furniture Assembly</a><a href="/painting/">Painting</a><a href="/carpentry/">Carpentry</a><a href="/appliance-installation/">Appliance Installation</a><a href="/fence-repair/">Fence &amp; Gate Repair</a><a href="/handyman/">General Handyman</a></div></details></li>
     <li><a href="/pricing/">Pricing</a></li>
-    <li><a href="/#services">Our Work</a></li>
+    <li><a href="/#work">Our Work</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#reviews">Reviews</a></li>
     <li><a href="/#contact">Contact</a></li>
@@ -100,7 +99,7 @@
   <a href="/#estimate" class="nav-cta nav-estimate">Get a Quote</a>
   <button type="button" class="nav-menu-toggle" aria-controls="site-nav-links" aria-expanded="false" aria-label="Open navigation menu">☰</button>
 </nav>
-<div class="mobile-contact-bar" aria-label="Quick contact"><a href="tel:3234543637">Call Now</a><a href="sms:3234543637">Text Us</a><a href="/#estimate">Get a Quote</a></div>
+<div class="mobile-contact-bar" aria-label="Quick contact"><a href="sms:3234543637" class="mobile-text">Text Us</a><a href="#estimate" class="mobile-quote">Get a Quote</a></div>
 
 <!-- HERO -->
 <section id="hero">
@@ -120,20 +119,15 @@
       TV mounting, drywall, furniture assembly, minor plumbing & electrical and much more.
     </p>
     <div class="hero-trust">
-      <span class="hero-pill">★ 5.0 on Yelp</span>
+      <a class="hero-pill hero-review-pill" href="#reviews"><img src="/assets/brands/google.svg" alt="" class="" width="20" height="20"> Google Reviews</a><a class="hero-pill hero-review-pill" href="#reviews"><img src="/assets/brands/thumbtack.svg" alt="Thumbtack" class="brand-wordmark" width="20" height="20"> Reviews</a>
       <span class="hero-pill">150+ Jobs Done</span>
       <span class="hero-pill">Reply in 2 Hours</span>
       <span class="hero-pill">Free Estimate</span>
       <span class="hero-pill">30-Day Guarantee</span>
     </div>
-    <div class="hero-btns">
-      <a href="sms:3234543637" class="btn-primary">💬 Text Us Now →</a>
-      <a href="tel:3234543637" class="btn-outline">📞 323-454-3637</a>
-      <a href="#estimate" class="btn-outline" style="font-size:0.85rem;padding:10px 28px;">Free Estimate</a>
-      <a href="#follow-me" class="follow-me-top">FOLLOW ME <span aria-hidden="true">↓</span></a>
-    </div>
+    <div class="hero-btns"><a href="sms:3234543637" class="btn-primary">Text Us Now →</a><a href="#estimate" class="btn-outline refresh-quote">Get a Quote</a></div>
     <div class="hero-phone">
-      <a href="tel:3234543637">323-454-3637</a>
+      <a href="sms:3234543637">323-454-3637</a>
     </div>
   </div>
 </section>
@@ -143,7 +137,7 @@
   <div class="trust-strip-inner">
     <div class="trust-badge"><span class="trust-badge-icon">✓</span> Locally Owned</div>
     <div class="trust-divider"></div>
-    <div class="trust-badge"><span class="trust-badge-icon">★</span> 5-Star Rated on Yelp</div>
+    <div class="trust-badge"><span class="trust-badge-icon">★</span> Google &amp; Thumbtack Reviews</div>
     <div class="trust-divider"></div>
     <div class="trust-badge"><span class="trust-badge-icon">📍</span> Simi Valley Based</div>
     <div class="trust-divider"></div>
@@ -154,11 +148,11 @@
 </div>
 
 <!-- SERVICES -->
-<section id="services" style="padding:100px 5vw;background:var(--black-soft);">
+<section id="services" >
   <div class="services-header">
-    <p class="section-label">What We Do</p>
-    <h2 class="section-title">Our Services</h2>
-    <div class="gold-bar"></div>
+    
+    <h2 class="section-title">How can we help?</h2>
+    
     <p style="margin-top:16px;font-size:0.95rem;color:rgba(255,255,255,0.4);max-width:540px;">Professional home repairs for Simi Valley &amp; the San Fernando Valley. Click any service to see details, pricing, and book an estimate.</p>
   </div>
   <div class="services-grid-v3">
@@ -285,6 +279,105 @@
 
   </div>
 </section>
+<!-- CONTEXTUAL PROJECT VIDEOS -->
+<section id="work" class="project-video-section">
+  <div class="project-video-inner"><div class="project-video-heading"><div><h2 class="refresh-title">See our work in action.</h2><p>Actual projects, filmed on the job. See how the work is done — not just the finished result.</p></div><a class="project-video-channel" href="https://www.youtube.com/@1AMHandyman" target="_blank" rel="noopener noreferrer">View YouTube channel ↗</a></div>
+  <div class="project-video-filters" hidden><button type="button" class="project-video-filter active" data-filter="featured" aria-pressed="true">Featured</button><button type="button" class="project-video-filter" data-filter="all" aria-pressed="false">All videos</button><button type="button" class="project-video-filter" data-filter="minor-plumbing" aria-pressed="false">Minor Plumbing Repairs</button><button type="button" class="project-video-filter" data-filter="minor-electrical" aria-pressed="false">Minor Electrical Repairs</button><button type="button" class="project-video-filter" data-filter="drywall-repair" aria-pressed="false">Drywall Repair</button><button type="button" class="project-video-filter" data-filter="painting" aria-pressed="false">Painting</button><button type="button" class="project-video-filter" data-filter="appliance-installation" aria-pressed="false">Appliance Installation</button><button type="button" class="project-video-filter" data-filter="fence-repair" aria-pressed="false">Fence &amp; Gate Repair</button><button type="button" class="project-video-filter" data-filter="handyman" aria-pressed="false">General Handyman</button></div>
+  <div class="project-video-grid"><article class="project-video-card" data-category="minor-plumbing" data-featured="true">
+  <a class="project-video-thumb" data-project-video="TKE3IPyqKec" data-video-title="Shower Recaulking" href="https://www.youtube.com/shorts/TKE3IPyqKec" target="_blank" rel="noopener noreferrer" aria-label="Watch Shower Recaulking">
+    <img src="/assets/videos/TKE3IPyqKec.webp" alt="Shower Recaulking – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:31</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/minor-plumbing/">Minor Plumbing Repairs</a><h3>Shower Recaulking</h3><p>Clean, careful finishing around a shower.</p><a class="project-video-service" href="/minor-plumbing/">View service →</a></div>
+</article><article class="project-video-card" data-category="drywall-repair" data-featured="true">
+  <a class="project-video-thumb" data-project-video="6WSm6fjpt_4" data-video-title="Wall Repair" href="https://www.youtube.com/shorts/6WSm6fjpt_4" target="_blank" rel="noopener noreferrer" aria-label="Watch Wall Repair">
+    <img src="/assets/videos/6WSm6fjpt_4.webp" alt="Wall Repair – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:55</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/drywall-repair/">Drywall Repair</a><h3>Wall Repair</h3><p>A wall repair completed against the clock.</p><a class="project-video-service" href="/drywall-repair/">View service →</a></div>
+</article><article class="project-video-card" data-category="fence-repair" data-featured="true">
+  <a class="project-video-thumb" data-project-video="0C9SU9rW6d8" data-video-title="Automatic Gate Repair" href="https://www.youtube.com/shorts/0C9SU9rW6d8" target="_blank" rel="noopener noreferrer" aria-label="Watch Automatic Gate Repair">
+    <img src="/assets/videos/0C9SU9rW6d8.webp" alt="Automatic Gate Repair – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:15</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/fence-repair/">Fence &amp; Gate Repair</a><h3>Automatic Gate Repair</h3><p>Troubleshooting a gate that was not working.</p><a class="project-video-service" href="/fence-repair/">View service →</a></div>
+</article><article class="project-video-card" data-category="appliance-installation" data-featured="true">
+  <a class="project-video-thumb" data-project-video="kOYetcl6Gq0" data-video-title="Freezer Installation" href="https://www.youtube.com/shorts/kOYetcl6Gq0" target="_blank" rel="noopener noreferrer" aria-label="Watch Freezer Installation">
+    <img src="/assets/videos/kOYetcl6Gq0.webp" alt="Freezer Installation – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:20</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/appliance-installation/">Appliance Installation</a><h3>Freezer Installation</h3><p>A real installation from Alex’s working day.</p><a class="project-video-service" href="/appliance-installation/">View service →</a></div>
+</article><article class="project-video-card" data-category="handyman" data-featured="false">
+  <a class="project-video-thumb" data-project-video="jqroUL-LWJU" data-video-title="Behind the Scenes" href="https://www.youtube.com/shorts/jqroUL-LWJU" target="_blank" rel="noopener noreferrer" aria-label="Watch Behind the Scenes">
+    <img src="/assets/videos/jqroUL-LWJU.webp" alt="Behind the Scenes – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:39</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/handyman/">General Handyman</a><h3>Behind the Scenes</h3><p>The organization and preparation behind every job.</p><a class="project-video-service" href="/handyman/">View service →</a></div>
+</article><article class="project-video-card" data-category="minor-electrical" data-featured="false">
+  <a class="project-video-thumb" data-project-video="gjhNNqoQR_Q" data-video-title="Smoke Detector Replacement" href="https://www.youtube.com/shorts/gjhNNqoQR_Q" target="_blank" rel="noopener noreferrer" aria-label="Watch Smoke Detector Replacement">
+    <img src="/assets/videos/gjhNNqoQR_Q.webp" alt="Smoke Detector Replacement – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:38</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/minor-electrical/">Minor Electrical Repairs</a><h3>Smoke Detector Replacement</h3><p>Replacing a smoke detector during a service visit.</p><a class="project-video-service" href="/minor-electrical/">View service →</a></div>
+</article><article class="project-video-card" data-category="painting" data-featured="false">
+  <a class="project-video-thumb" data-project-video="m5NkMPwaa_0" data-video-title="Handball Wall Restoration" href="https://www.youtube.com/shorts/m5NkMPwaa_0" target="_blank" rel="noopener noreferrer" aria-label="Watch Handball Wall Restoration">
+    <img src="/assets/videos/m5NkMPwaa_0.webp" alt="Handball Wall Restoration – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">0:09</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/painting/">Painting</a><h3>Handball Wall Restoration</h3><p>A before-and-after look at a restored wall.</p><a class="project-video-service" href="/painting/">View service →</a></div>
+</article><article class="project-video-card" data-category="fence-repair" data-featured="false">
+  <a class="project-video-thumb" data-project-video="sDYfNQxORlA" data-video-title="Small Fence, Smart Solution" href="https://www.youtube.com/shorts/sDYfNQxORlA" target="_blank" rel="noopener noreferrer" aria-label="Watch Small Fence, Smart Solution">
+    <img src="/assets/videos/sDYfNQxORlA.webp" alt="Small Fence, Smart Solution – 1AM Handyman project video" loading="lazy" decoding="async" width="640" height="360">
+    <span class="project-video-play" aria-hidden="true">▶</span><span class="project-video-duration">1:03</span>
+  </a>
+  <div class="project-video-info"><a class="project-video-category" href="/fence-repair/">Fence &amp; Gate Repair</a><h3>Small Fence, Smart Solution</h3><p>A small fence designed for a practical purpose.</p><a class="project-video-service" href="/fence-repair/">View service →</a></div>
+</article></div>
+  </div>
+</section>
+<section id="reviews"><div class="reviews-inner"><h2 class="refresh-title">Trusted by local customers.</h2><p class="refresh-sub">Real feedback from people we've worked with.</p><div class="reviews-grid"><div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Alex repaired my fence. He identified the problem and suggested the most cost effective solution saving me hundreds. He was very responsive and worked quickly. I highly recommend him.</p>
+        <div class="review-author"><div class="review-avatar">K</div><div><div class="review-name">Keith C.</div><div class="review-meta">Fence &amp; Gate Repair · Verified</div></div><div class="review-source">Thumbtack</div></div>
+      </div>
+      
+<div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">1AM Handyman was great! He built my playhouse quickly and cleaned up after. Very professional and polite. Will be working with him again in the future.</p>
+        <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">Julianne H.</div><div class="review-meta">Play Equipment Assembly · Simi Valley · Verified</div></div><div class="review-source">Thumbtack</div></div>
+      </div>
+      
+<div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">It's not the first time I've used Alex's services. He is qualified and has high skill. The last time I left, there was a huge hole in my wall, and when I came back I couldn't believe my eyes — as if there was nothing there!</p>
+        <div class="review-author"><div class="review-avatar">A</div><div><div class="review-name">Anna M.</div><div class="review-meta">Drywall Repair · Repeat Client</div></div><div class="review-source">Thumbtack</div></div>
+      </div>
+      </div><details class="refresh-more-reviews"><summary>More customer reviews</summary><div class="reviews-grid"><div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Alex is great — among the best handymen I have ever worked with. He installed my ceiling fan, took care to clean up after himself, was very courteous and methodical. Would love to work with him again!</p>
+        <div class="review-author"><div class="review-avatar">D</div><div><div class="review-name">Deepak K.</div><div class="review-meta">Ceiling Fan Installation · Verified</div></div><div class="review-source">Verified</div></div>
+      </div>
+      
+<div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Alex came to my rescue when I had a slew of electrical issues. Not only did he expertly fix all the problems, but he also tackled other nagging jobs around the house. His professionalism and attention to detail were evident throughout.</p>
+        <div class="review-author"><div class="review-avatar">B</div><div><div class="review-name">Bair N.</div><div class="review-meta">Minor Electrical Repairs · Verified</div></div><div class="review-source">Thumbtack</div></div>
+      </div>
+      
+<div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">Very responsive. He reached out within a few hours even though I requested the job late in the evening. Arrived on time and got the job done quickly.</p>
+        <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">Jed D.</div><div class="review-meta">Handyman · Verified</div></div><div class="review-source">Thumbtack</div></div>
+      </div>
+    </div></details><div class="refresh-review-links">
+    <a class="refresh-review-google" href="https://g.page/r/Cd46mgCjwWo1EAE/review" target="_blank" rel="noopener noreferrer"><img src="/assets/brands/google.svg" alt="" class="" width="20" height="20"> Leave a Google review ↗</a>
+    <a class="refresh-review-thumbtack" href="https://www.thumbtack.com/reviews/services/505533643070177280/write" target="_blank" rel="noopener noreferrer">Review on <img src="/assets/brands/thumbtack.svg" alt="Thumbtack" class="brand-wordmark" width="20" height="20"> ↗</a>
+    </div></div></section>
+<section id="why"><div class="why-inner"><h2 class="refresh-title">What you can expect.</h2><div class="refresh-values">
+        <article><span aria-hidden="true">✓</span><h3>Quality workmanship</h3><p>We use the right tools and take time to do the job properly. We listen to your needs and tailor our approach to your home.</p></article>
+        <article><span aria-hidden="true">✓</span><h3>Honest, upfront pricing</h3><p>We explain the work and agree on the price before we start. If anything unexpected comes up, we talk first.</p></article>
+        <article><span aria-hidden="true">✓</span><h3>Respect for your home</h3><p>We show up on time, work carefully, clean up, and aim to earn your long-term trust.</p></article>
+        </div></div></section>
+<section id="pricing-teaser" class="refresh-pricing"><div class="refresh-pricing-inner"><div><h2 class="refresh-title">Clear pricing. No surprises.</h2><p>From $60/hr · $120 minimum · Free estimates</p><p class="refresh-price-note">Every project is quoted before we start — you approve the price first.</p></div><div class="refresh-pricing-actions"><a href="/pricing/">View Pricing Guide →</a><a href="#estimate">Request an Estimate →</a></div></div></section>
 
 <!-- ABOUT -->
 <section id="about">
@@ -323,108 +416,20 @@
 <section id="stats">
   <div class="stats-inner">
     <div class="stat-item"><div class="stat-num">150+</div><div class="stat-label">Jobs Completed</div></div>
-    <div class="stat-item"><div class="stat-num">5★</div><div class="stat-label">Yelp Rating</div></div>
+    <div class="stat-item"><div class="stat-num">✓</div><div class="stat-label">Customer Reviews</div></div>
     <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
     <div class="stat-item"><div class="stat-num">30mi</div><div class="stat-label">Service Radius</div></div>
   </div>
 </section>
 
 <!-- WHY US -->
-<section id="why">
-  <div class="why-inner">
-    <p class="section-label">The Difference</p>
-    <h2 class="section-title">Why Choose Us</h2>
-    <div class="gold-bar"></div>
-    <div class="why-grid">
-      <div class="why-card"><div class="why-num">01</div><div class="why-title">Quality You Can Trust</div><div class="why-text">Every job is done with professional-grade tools and years of hands-on experience. We don't cut corners — your home deserves the best.</div></div>
-      <div class="why-card"><div class="why-num">02</div><div class="why-title">On Time, Every Time</div><div class="why-text">We show up when we say we will, finish what we started, and leave your space clean. Your time is valuable — we respect that.</div></div>
-      <div class="why-card"><div class="why-num">03</div><div class="why-title">Fair & Transparent Pricing</div><div class="why-text">No surprise charges. We estimate upfront — you know what you're paying before we start. If something unexpected comes up, we talk first.</div></div>
-      <div class="why-card"><div class="why-num">04</div><div class="why-title">Long-Term Relationship</div><div class="why-text">Our goal isn't a one-time job. We want to be your go-to handyman for years — the team you call whenever something breaks.</div></div>
-      <div class="why-card"><div class="why-num">05</div><div class="why-title">Individual Approach</div><div class="why-text">We listen to what you actually want, not what we think you need. Every home is different, every client is different — we adapt.</div></div>
-      <div class="why-card"><div class="why-num">06</div><div class="why-title">Your Peace of Mind</div><div class="why-text">When we leave, the problem is solved. No callbacks, no re-dos, no headaches. That's the standard we hold ourselves to every single time.</div></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- PRICING TEASER -->
-<section style="padding:80px 5vw;background:var(--black-soft);">
-  <div style="max-width:900px;margin:0 auto;text-align:center;">
-    <p class="section-label">Transparent Pricing</p>
-    <h2 class="section-title">Honest Prices. No Surprises.</h2>
-    <div class="gold-bar" style="margin:16px auto;"></div>
-    <p style="margin:20px auto 36px;font-size:1rem;color:rgba(255,255,255,.5);max-width:540px;line-height:1.75;">
-      We charge <strong style="color:var(--white)">from $60/hr</strong> with a <strong style="color:var(--white)">$120 minimum</strong>.
-      Every project is quoted before we start &mdash; you approve the price first.
-    </p>
-    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
-      <a href="/pricing/" class="btn-primary">View Full Pricing Guide &#8594;</a>
-      <a href="sms:3234543637" class="btn-outline">&#128172; Text Us for a Quote</a>
-    </div>
-  </div>
-</section>
+
 
 <!-- REVIEWS -->
-<section id="reviews">
-  <div class="reviews-inner">
-    <p class="section-label">What Clients Say</p>
-    <h2 class="section-title">Real Reviews</h2>
-    <div class="gold-bar"></div>
-    <div class="reviews-grid">
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">Alex repaired my fence. He identified the problem and suggested the most cost effective solution saving me hundreds. He was very responsive and worked quickly. I highly recommend him.</p>
-        <div class="review-author"><div class="review-avatar">K</div><div><div class="review-name">Keith C.</div><div class="review-meta">Fence &amp; Gate Repair · Verified</div></div><div class="review-source">Thumbtack</div></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">Alex is great — among the best handymen I have ever worked with. He installed my ceiling fan, took care to clean up after himself, was very courteous and methodical. Would love to work with him again!</p>
-        <div class="review-author"><div class="review-avatar">D</div><div><div class="review-name">Deepak K.</div><div class="review-meta">Ceiling Fan Installation · Verified</div></div><div class="review-source">Verified</div></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">1AM Handyman was great! He built my playhouse quickly and cleaned up after. Very professional and polite. Will be working with him again in the future.</p>
-        <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">Julianne H.</div><div class="review-meta">Play Equipment Assembly · Simi Valley · Verified</div></div><div class="review-source">Thumbtack</div></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">It's not the first time I've used Alex's services. He is qualified and has high skill. The last time I left, there was a huge hole in my wall, and when I came back I couldn't believe my eyes — as if there was nothing there!</p>
-        <div class="review-author"><div class="review-avatar">A</div><div><div class="review-name">Anna M.</div><div class="review-meta">Drywall Repair · Repeat Client</div></div><div class="review-source">Thumbtack</div></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">Alex came to my rescue when I had a slew of electrical issues. Not only did he expertly fix all the problems, but he also tackled other nagging jobs around the house. His professionalism and attention to detail were evident throughout.</p>
-        <div class="review-author"><div class="review-avatar">B</div><div><div class="review-name">Bair N.</div><div class="review-meta">Minor Electrical Repairs · Verified</div></div><div class="review-source">Thumbtack</div></div>
-      </div>
-      <div class="review-card">
-        <div class="review-stars">★★★★★</div>
-        <p class="review-text">Very responsive. He reached out within a few hours even though I requested the job late in the evening. Arrived on time and got the job done quickly.</p>
-        <div class="review-author"><div class="review-avatar">J</div><div><div class="review-name">Jed D.</div><div class="review-meta">Handyman · Verified</div></div><div class="review-source">Thumbtack</div></div>
-      </div>
-    </div>
-    <div style="margin-top:52px;display:grid;grid-template-columns:1fr 1fr;gap:2px;max-width:860px;">
-      <div style="background:var(--black-card);padding:28px;border:1px solid rgba(255,255,255,0.06);">
-        <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Live · Latest Review</p>
-        <div id="tt-review-widget-one">
-          <img src="https://cdn.thumbtackstatic.com/fe-assets-web/media/logos/thumbtack/wordmark.svg" alt="Thumbtack" style="height:22px;opacity:0.7;margin-bottom:14px;display:block;">
-          <script src="https://www.thumbtack.com/profile/widgets/scripts/?service_pk=505533643070177280&widget_id=review&type=one"></script>
-        </div>
-      </div>
-      <div style="background:var(--black-card);padding:28px;border:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;justify-content:center;gap:14px;">
-        <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Leave Us a Review</p>
-        <a href="https://www.thumbtack.com/reviews/services/505533643070177280/write" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(245,168,0,0.25);color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;" onmouseover="this.style.borderColor='#009fd9'" onmouseout="this.style.borderColor='rgba(245,168,0,0.25)'">
-          <img src="https://cdn.thumbtackstatic.com/fe-assets-web/media/logos/thumbtack/wordmark.svg" alt="Thumbtack" style="height:16px;opacity:0.8;"> Review on Thumbtack →
-        </a>
-        <a href="https://www.yelp.com/biz/i-am-handyman-simi-valley" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(245,168,0,0.25);color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;" onmouseover="this.style.borderColor='#d32323'" onmouseout="this.style.borderColor='rgba(245,168,0,0.25)'">
-          <span style="color:#d32323;font-size:1.1rem">★</span> Review on Yelp →
-        </a>
-        <a href="https://g.page/r/Cd46mgCjwWo1EAE/review" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid rgba(245,168,0,0.25);color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.88rem;letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;" onmouseover="this.style.borderColor='#4285F4'" onmouseout="this.style.borderColor='rgba(245,168,0,0.25)'">
-          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-          Leave a Google Review →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- FAQ -->
 <section id="faq">
@@ -504,7 +509,7 @@
       </a>
       <a href="tel:3234543637" class="connect-card phone"><div class="connect-icon">📞</div><div class="connect-name">Call / SMS</div><div class="connect-handle">323-454-3637</div></a>
       <a href="mailto:1am.handyman.sf@gmail.com" class="connect-card email"><div class="connect-icon">✉️</div><div class="connect-name">Email</div><div class="connect-handle">1am.handyman.sf@gmail.com</div></a>
-      <a href="https://www.yelp.com/biz/i-am-handyman-simi-valley" target="_blank" rel="noopener noreferrer" class="connect-card" style="border-color:rgba(211,35,35,0.3)"><div class="connect-icon" style="color:#d32323;font-size:1.8rem">★</div><div class="connect-name">Yelp</div><div class="connect-handle">5.0 · I AM Handyman</div></a>
+      <a href="https://www.thumbtack.com/reviews/services/505533643070177280/write" target="_blank" rel="noopener noreferrer" class="connect-card" style="border-color:rgba(0,159,217,0.3)"><div class="connect-icon"><img src="/assets/brands/thumbtack.svg" alt="Thumbtack" class="brand-wordmark" width="86" height="14" style="filter:brightness(0) invert(1)"></div><div class="connect-name">Thumbtack</div><div class="connect-handle">Leave a Review</div></a>
       <a href="https://g.page/r/Cd46mgCjwWo1EAE/review" target="_blank" rel="noopener noreferrer" class="connect-card" style="border-color:rgba(66,133,244,0.3)">
         <div class="connect-icon"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
         <div class="connect-name">Google</div><div class="connect-handle">Leave a Review</div>
@@ -568,34 +573,22 @@
 </div>
 
 <!-- FOLLOW ME -->
-<section id="follow-me" aria-labelledby="follow-me-title">
-  <h2 id="follow-me-title">FOLLOW ME ON SOCIAL MEDIA</h2>
-  <p>Follow my daily projects, watch real before-and-after transformations, discover useful home maintenance tips, and experience a day in the life of Handyman Alex.</p>
-  <div class="follow-me-links">
-    <a class="follow-me-youtube" href="https://www.youtube.com/@1AMHandyman" target="_blank" rel="noopener noreferrer">YouTube</a>
-    <a class="follow-me-facebook" href="https://www.facebook.com/1amhandyman" target="_blank" rel="noopener noreferrer">Facebook</a>
-    <a class="follow-me-instagram" href="https://www.instagram.com/1_am_handyman/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a class="follow-me-tiktok" href="https://www.tiktok.com/@1am.handyman" target="_blank" rel="noopener noreferrer">TikTok</a>
-  </div>
-  <p class="follow-me-tagline">REAL PROJECTS. REAL RESULTS. FOLLOW MY JOURNEY.</p>
-</section>
+<section id="follow-me" aria-labelledby="follow-me-title"><div class="refresh-follow-inner"><div><h2 id="follow-me-title">Follow our next project.</h2><p>More before-and-afters and a look behind the scenes.</p></div><div class="follow-me-links"><a class="follow-me-youtube" href="https://www.youtube.com/@1AMHandyman" target="_blank" rel="noopener noreferrer"><img src="/assets/brands/youtube.svg" alt="" class="" width="20" height="20"> YouTube ↗</a><a class="follow-me-instagram" href="https://www.instagram.com/1_am_handyman/" target="_blank" rel="noopener noreferrer"><img src="/assets/brands/instagram.svg" alt="" class="" width="20" height="20"> Instagram ↗</a><a class="follow-me-facebook" href="https://www.facebook.com/1amhandyman" target="_blank" rel="noopener noreferrer"><img src="/assets/brands/facebook.svg" alt="" class="" width="20" height="20"> Facebook ↗</a><a class="follow-me-tiktok" href="https://www.tiktok.com/@1am.handyman" target="_blank" rel="noopener noreferrer"><img src="/assets/brands/tiktok.svg" alt="" class="" width="20" height="20"> TikTok ↗</a></div></div></section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-brand">1AM HANDYMAN</div>
   <div class="footer-copy">© 2026 1AM Handyman. Simi Valley, CA. All rights reserved. <span style="margin-left:12px;"><a href="#privacy" id="privacyLink" style="color:rgba(255,255,255,0.4);text-decoration:none;font-size:0.72rem;">Privacy Policy</a></span></div>
   <div class="footer-phone"><a href="tel:3234543637">323-454-3637</a></div>
+  <button type="button" class="cookie-settings-link" onclick="showCookiePreferences()">Cookie settings</button>
 </footer>
 
 <!-- STICKY CTA BAR (mobile) -->
-<div class="sticky-cta-bar">
-  <a href="tel:3234543637" class="sticky-cta-call">📞 Call Now</a>
-  <a href="#estimate" class="sticky-cta-estimate">Get Free Estimate</a>
-</div>
+
 
 <!-- COOKIE BANNER -->
-<div id="cookieBanner" style="position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#111;border-top:1px solid rgba(245,168,0,0.2);padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;transform:translateY(100%);transition:transform 0.4s ease;">
-  <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin:0;max-width:700px;line-height:1.5;">🍪 We use cookies and Google Analytics to improve your experience and analyze site traffic. By continuing you accept our <a href="#" id="privacyLink4" style="color:var(--gold);text-decoration:none;">Privacy Policy</a>.</p>
+<div id="cookieBanner" role="region" aria-label="Cookie preferences" aria-hidden="true" style="position:fixed;bottom:0;left:0;right:0;z-index:9998;background:#111;border-top:1px solid rgba(245,168,0,0.2);padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;transform:translateY(100%);transition:transform 0.4s ease;">
+  <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin:0;max-width:700px;line-height:1.5;">We use optional Google Analytics cookies to understand site traffic. Choose Accept or Decline. <a href="#" id="privacyLink4" style="color:var(--gold);text-decoration:none;">Privacy Policy</a>.</p>
   <div style="display:flex;gap:10px;flex-shrink:0;">
     <button onclick="acceptCookies()" style="background:var(--gold);color:#000;border:none;padding:9px 24px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);">Accept</button>
     <button onclick="declineCookies()" style="background:transparent;color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.15);padding:9px 18px;font-family:'Barlow',sans-serif;font-size:0.8rem;cursor:pointer;">Decline</button>
@@ -617,7 +610,7 @@
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);margin-bottom:10px;">2. How We Use Your Information</h3>
       <p style="margin-bottom:24px;">We use your contact information solely to respond to your service request. We do <strong style="color:#fff;">not</strong> sell, rent, or share your personal information with third parties for marketing purposes.</p>
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);margin-bottom:10px;">3. Cookies &amp; Google Analytics</h3>
-      <p style="margin-bottom:24px;">We use Google Analytics to understand how visitors use the site. Data collected is anonymous. You can opt out via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Google Analytics Opt-out Add-on</a>.</p>
+      <p style="margin-bottom:24px;">We use Google Analytics to understand how visitors use the site. Data collected is anonymous. You can opt out via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">Google Analytics Opt-out Add-on</a>. You can change your cookie preference using Cookie settings in the footer. Project video previews are hosted here; loading a YouTube player or following an external link connects you to that provider, which may use its own cookies.</p>
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);margin-bottom:10px;">4. California Privacy Rights (CCPA)</h3>
       <p style="margin-bottom:24px;">California residents have the right to know what data we collect, request deletion, and opt out of sale (we do not sell data). Contact us at <a href="mailto:1am.handyman.sf@gmail.com" style="color:var(--gold);">1am.handyman.sf@gmail.com</a>.</p>
       <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--gold);margin-bottom:10px;">5. Contact Us</h3>
@@ -637,6 +630,6 @@
   <div class="lb-counter" id="lbCounter"></div>
 </div>
 
-<script src="/assets/script.js?v=clean-nav-1"></script>
+<script src="/assets/script.js?v=site-refresh-2"></script>
 </body>
 </html>

@@ -317,10 +317,10 @@ function toggleFaq(question) {
 // ═══════════════════════════════════════════════════════
 // SCROLL REVEAL
 // ═══════════════════════════════════════════════════════
-const obs = new IntersectionObserver(entries => {
+const obs = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
-}, { threshold: 0.06 });
-document.querySelectorAll('.service-card,.contact-item,.contact-aside,.why-card,.pricing-card,.connect-card,.review-card,.stat-item,.sp-include-item,.sp-process-step,.sp-gallery-item').forEach(el => {
+}, { threshold: 0.06 }) : null;
+if (obs) document.querySelectorAll('.service-card,.contact-item,.contact-aside,.why-card,.pricing-card,.connect-card,.review-card,.stat-item,.sp-include-item,.sp-process-step,.sp-gallery-item').forEach(el => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
@@ -357,27 +357,48 @@ function gtagSendEvent(url) {
 // COOKIE BANNER
 // ═══════════════════════════════════════════════════════
 const cookieBanner = document.getElementById('cookieBanner');
-if (cookieBanner && !localStorage.getItem('cookieConsent')) {
-  setTimeout(() => { cookieBanner.style.transform = 'translateY(0)'; }, 1500);
+let cookieChoice = null;
+try { cookieChoice = localStorage.getItem('cookieConsent'); } catch (e) {}
+let cookieBannerTimer = null;
+function showCookiePreferences() {
+  if (!cookieBanner) return;
+  if (cookieBannerTimer !== null) clearTimeout(cookieBannerTimer);
+  cookieBanner.classList.add('cookie-visible');
+  cookieBanner.setAttribute('aria-hidden','false');
+  document.body.classList.add('cookie-banner-open');
 }
-function acceptCookies() {
-  localStorage.setItem('cookieConsent', 'accepted');
-  if (cookieBanner) cookieBanner.style.transform = 'translateY(100%)';
-  if (typeof gtag !== 'undefined') gtag('consent', 'update', { analytics_storage: 'granted' });
+function hideCookiePreferences() {
+  if (cookieBannerTimer !== null) clearTimeout(cookieBannerTimer);
+  if (cookieBanner) {
+    cookieBanner.classList.remove('cookie-visible');
+    cookieBanner.setAttribute('aria-hidden','true');
+  }
+  document.body.classList.remove('cookie-banner-open');
 }
-function declineCookies() {
-  localStorage.setItem('cookieConsent', 'declined');
-  if (cookieBanner) cookieBanner.style.transform = 'translateY(100%)';
+function setCookieChoice(choice) {
+  cookieChoice = choice;
+  try { localStorage.setItem('cookieConsent', choice); } catch (e) {}
+  hideCookiePreferences();
+  if (typeof gtag !== 'undefined') gtag('consent','update', {
+    analytics_storage: choice === 'accepted' ? 'granted' : 'denied',
+    ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'
+  });
 }
+if (cookieBanner && cookieChoice !== 'accepted' && cookieChoice !== 'declined') {
+  cookieBannerTimer = setTimeout(showCookiePreferences, 1500);
+}
+function acceptCookies() { setCookieChoice('accepted'); }
+function declineCookies() { setCookieChoice('declined'); }
 
 // ═══════════════════════════════════════════════════════
 // PRIVACY MODAL
 // ═══════════════════════════════════════════════════════
 const privacyModal = document.getElementById('privacyModal');
-function openPrivacy(e) { if (e) e.preventDefault(); if (privacyModal) { privacyModal.style.display = 'block'; document.body.style.overflow = 'hidden'; } }
+function openPrivacy(e) { if (!privacyModal) return; if (e) e.preventDefault(); privacyModal.style.display = 'block'; document.body.style.overflow = 'hidden'; }
 function closePrivacy() { if (privacyModal) { privacyModal.style.display = 'none'; document.body.style.overflow = ''; } }
 ['privacyLink','privacyLink2','privacyLink3','privacyLink4'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('click', openPrivacy); });
 if (privacyModal) privacyModal.addEventListener('click', e => { if (e.target === privacyModal) closePrivacy(); });
+if (privacyModal && window.location.hash === '#privacy') openPrivacy();
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && privacyModal && privacyModal.style.display === 'block') closePrivacy(); });
 
 ;(() => {
@@ -398,4 +419,88 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && privacyMod
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false;});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
  menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false;});
+})();
+
+// Contextual portfolio filters and explicit opt-in to third-party video playback.
+// The page and its thumbnails make no requests to YouTube until the visitor loads a player.
+;(() => {
+  const filters = document.querySelector('.project-video-filters');
+  if (filters) {
+    const cards = Array.from(document.querySelectorAll('#work .project-video-card'));
+    const buttons = Array.from(filters.querySelectorAll('[data-filter]'));
+    function filterVideos(value) {
+      cards.forEach(card => {
+        card.hidden = value === 'featured' ? card.dataset.featured !== 'true' :
+          value === 'all' ? false : card.dataset.category !== value;
+      });
+      buttons.forEach(button => {
+        const selected = button.dataset.filter === value;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => filterVideos(button.dataset.filter)));
+    filters.hidden = false;
+    filterVideos('featured');
+  }
+  const links = Array.from(document.querySelectorAll('[data-project-video]'));
+  if (!links.length || typeof HTMLDialogElement === 'undefined') return;
+  const dialog = document.createElement('dialog');
+  if (typeof dialog.showModal !== 'function') return;
+  dialog.className = 'project-video-dialog';
+  dialog.setAttribute('aria-labelledby','project-video-dialog-title');
+  const header = document.createElement('header');
+  const title = document.createElement('h3');
+  title.id = 'project-video-dialog-title';
+  const close = document.createElement('button');
+  close.className = 'video-close'; close.type = 'button';
+  close.textContent = '×'; close.setAttribute('aria-label','Close video');
+  header.append(title, close);
+  const body = document.createElement('div');
+  body.className = 'video-dialog-body';
+  dialog.append(header,body);
+  document.body.append(dialog);
+  let trigger = null;
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => {
+    // Removing the iframe stops playback and prevents a hidden player from continuing.
+    body.replaceChildren();
+    if(trigger) trigger.focus();
+    trigger = null;
+  });
+  links.forEach(link => link.addEventListener('click', e => {
+    const id = link.dataset.projectVideo;
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    trigger = link;
+    title.textContent = link.dataset.videoTitle;
+    body.replaceChildren();
+    const photo = document.createElement('img');
+    photo.src = '/assets/videos/' + id + '.webp';
+    photo.alt = link.dataset.videoTitle;
+    const note = document.createElement('p');
+    note.textContent = 'Playing this video connects to YouTube, which may use its own cookies. Your Google Analytics cookie preference will not change.';
+    const load = document.createElement('button');
+    load.type = 'button'; load.className = 'video-load';
+    load.textContent = 'Load YouTube player';
+    const external = document.createElement('a');
+    external.className = 'video-external';
+    external.href = 'https://www.youtube.com/shorts/' + id;
+    external.target = '_blank'; external.rel = 'noopener noreferrer';
+    external.textContent = 'Watch on YouTube ↗';
+    body.append(photo,note,load,external);
+    load.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.title = link.dataset.videoTitle;
+      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+      player.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      photo.replaceWith(player);
+      note.remove(); load.remove();
+    },{once:true});
+    dialog.showModal();
+    close.focus();
+  }));
 })();
